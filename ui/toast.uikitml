@@ -1,0 +1,27 @@
+<!-- Avís de felicitació. -->
+<style>
+  .root { flex-direction: column; width: 540px; }
+  .content { flex-direction: column; gap: 6px; padding: 24px; align-items: center; }
+  .title { color: #b45309; font-size: 34px; font-weight: 700; }
+  .title:dark { color: #ffd54a; }
+
+  .eyebrow { color: #b71c1c; font-size: 16px; font-weight: 700; letter-spacing: 1.4px; }
+  .eyebrow:dark { color: #ffab91; }
+  .heading { color: #1c1d20; font-size: 30px; font-weight: 700; line-height: 36px; }
+  .heading:dark { color: #fafaf7; }
+  .body { color: #3a3b40; font-size: 21px; line-height: 28px; }
+  .body:dark { color: #dddfe3; }
+  .small { color: #3a3b40; font-size: 18px; line-height: 24px; }
+  .small:dark { color: #c9ccd3; }
+  .box { flex-direction: column; gap: 4px; padding-top: 10px; padding-bottom: 10px; padding-left: 14px; padding-right: 14px; border-radius: 14px; background-color: #e8e4da; }
+  .box:dark { background-color: #2a2433; }
+  .row { flex-direction: row; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+</style>
+<Panel id="root" class="root">
+  <div class="content">
+    <span id="toast-eyebrow" class="eyebrow">NOVA INSÍGNIA</span>
+    <span id="toast-title" class="title">Felicitats!</span>
+    <span id="toast-text" class="body">-</span>
+  </div>
+</Panel>

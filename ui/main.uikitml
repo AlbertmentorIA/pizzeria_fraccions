@@ -1,0 +1,100 @@
+<!-- Panell principal: mapa, comanda i resultats. -->
+<style>
+  .root { flex-direction: column; width: 780px; }
+  .screen { flex-direction: column; gap: 8px; padding: 24px; }
+  .level { justify-content: space-between; width: 732px; }
+  .lvl-name { font-size: 21px; font-weight: 700; }
+  .lvl-info { font-size: 18px; }
+  .qb { width: 230px; }
+
+  .eyebrow { color: #b71c1c; font-size: 16px; font-weight: 700; letter-spacing: 1.4px; }
+  .eyebrow:dark { color: #ffab91; }
+  .heading { color: #1c1d20; font-size: 30px; font-weight: 700; line-height: 36px; }
+  .heading:dark { color: #fafaf7; }
+  .body { color: #3a3b40; font-size: 21px; line-height: 28px; }
+  .body:dark { color: #dddfe3; }
+  .small { color: #3a3b40; font-size: 18px; line-height: 24px; }
+  .small:dark { color: #c9ccd3; }
+  .box { flex-direction: column; gap: 4px; padding-top: 10px; padding-bottom: 10px; padding-left: 14px; padding-right: 14px; border-radius: 14px; background-color: #e8e4da; }
+  .box:dark { background-color: #2a2433; }
+  .row { flex-direction: row; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+</style>
+<Panel id="root" class="root">
+  <div id="screen-map" class="screen">
+    <span class="eyebrow">LA PIZZERIA DE LES FRACCIONS · MAPA DE NIVELLS</span>
+    <span class="heading">Benvinguts a la pizzeria!</span>
+    <span class="body">Talla pizzes, posa-hi ingredients i serveix les comandes dels clients fent servir les fraccions.</span>
+    <Button id="lvl-1" class="level"><ButtonLabel><span id="lvl-1-name" class="lvl-name">1</span></ButtonLabel><ButtonLabel><span id="lvl-1-info" class="lvl-info">-</span></ButtonLabel></Button>
+    <Button id="lvl-2" class="level"><ButtonLabel><span id="lvl-2-name" class="lvl-name">2</span></ButtonLabel><ButtonLabel><span id="lvl-2-info" class="lvl-info">-</span></ButtonLabel></Button>
+    <Button id="lvl-3" class="level"><ButtonLabel><span id="lvl-3-name" class="lvl-name">3</span></ButtonLabel><ButtonLabel><span id="lvl-3-info" class="lvl-info">-</span></ButtonLabel></Button>
+    <Button id="lvl-4" class="level"><ButtonLabel><span id="lvl-4-name" class="lvl-name">4</span></ButtonLabel><ButtonLabel><span id="lvl-4-info" class="lvl-info">-</span></ButtonLabel></Button>
+    <Button id="lvl-5" class="level"><ButtonLabel><span id="lvl-5-name" class="lvl-name">5</span></ButtonLabel><ButtonLabel><span id="lvl-5-info" class="lvl-info">-</span></ButtonLabel></Button>
+    <Button id="lvl-6" class="level"><ButtonLabel><span id="lvl-6-name" class="lvl-name">6</span></ButtonLabel><ButtonLabel><span id="lvl-6-info" class="lvl-info">-</span></ButtonLabel></Button>
+    <span id="map-msg" class="small">Els nivells es desbloquegen quan acabes l'anterior.</span>
+    <div class="row">
+      <Button id="results-button"><ButtonIcon><Trophy></Trophy></ButtonIcon><ButtonLabel>El meu progrés</ButtonLabel></Button>
+      <Button id="xr-button"><ButtonIcon><RectangleGoggles></RectangleGoggles></ButtonIcon><ButtonLabel>Entra a la realitat virtual</ButtonLabel></Button>
+      <Button id="exit-button" style="display: none"><ButtonIcon><LogIn></LogIn></ButtonIcon><ButtonLabel>Torna al navegador</ButtonLabel></Button>
+    </div>
+  </div>
+
+  <div id="screen-play" class="screen" style="display: none">
+    <span id="play-level" class="eyebrow">NIVELL 1 · COMANDA 1 DE 3</span>
+    <span id="play-title" class="heading">Títol</span>
+    <span id="play-story" class="body">Història</span>
+    <div class="box">
+      <span class="eyebrow">LA COMANDA</span>
+      <span id="o-1" class="small">-</span>
+      <span id="o-2" class="small">-</span>
+      <span id="o-3" class="small">-</span>
+      <span id="o-4" class="small">-</span>
+      <span id="o-5" class="small">-</span>
+    </div>
+    <div id="q-box" class="box" style="display: none">
+      <span class="eyebrow">PREGUNTA</span>
+      <span id="q-text" class="small">-</span>
+      <div class="row">
+        <Button id="q-0" class="qb"><ButtonLabel><span id="q-0-label">X</span></ButtonLabel></Button>
+        <Button id="q-1" class="qb"><ButtonLabel><span id="q-1-label">X</span></ButtonLabel></Button>
+        <Button id="q-2" class="qb"><ButtonLabel><span id="q-2-label">X</span></ButtonLabel></Button>
+      </div>
+    </div>
+    <div class="box">
+      <span id="res-status" class="body">-</span>
+      <span id="res-explain" class="small">-</span>
+    </div>
+    <div class="row">
+      <Button id="map-button"><ButtonIcon><Map></Map></ButtonIcon><ButtonLabel>Mapa</ButtonLabel></Button>
+      <Button id="serve-button"><ButtonIcon><ConciergeBell></ConciergeBell></ButtonIcon><ButtonLabel>Serveix la comanda!</ButtonLabel></Button>
+      <Button id="hint-button"><ButtonIcon><Lightbulb></Lightbulb></ButtonIcon><ButtonLabel>Pista</ButtonLabel></Button>
+      <Button id="reset-button"><ButtonIcon><RotateCcw></RotateCcw></ButtonIcon><ButtonLabel>Torna a començar</ButtonLabel></Button>
+      <Button id="next-button" style="display: none"><ButtonIcon><ArrowRight></ArrowRight></ButtonIcon><ButtonLabel>Següent comanda</ButtonLabel></Button>
+    </div>
+  </div>
+
+  <div id="screen-results" class="screen" style="display: none">
+    <span class="eyebrow">EL MEU PROGRÉS</span>
+    <span id="r-title" class="heading">Resultats</span>
+    <span id="r-summary" class="body">-</span>
+    <div class="box">
+      <span class="eyebrow">NIVELLS</span>
+      <span id="r-l1" class="small">-</span>
+      <span id="r-l2" class="small">-</span>
+      <span id="r-l3" class="small">-</span>
+      <span id="r-l4" class="small">-</span>
+      <span id="r-l5" class="small">-</span>
+      <span id="r-l6" class="small">-</span>
+    </div>
+    <div class="box">
+      <span class="eyebrow">INSÍGNIES I RECOMPENSES</span>
+      <span id="r-badges" class="small">-</span>
+      <span id="r-rewards" class="small">-</span>
+      <span id="r-next" class="small">-</span>
+    </div>
+    <div class="row">
+      <Button id="back-button"><ButtonIcon><Map></Map></ButtonIcon><ButtonLabel>Mapa de nivells</ButtonLabel></Button>
+      <Button id="newgame-button"><ButtonIcon><RotateCcw></RotateCcw></ButtonIcon><ButtonLabel>Nova partida</ButtonLabel></Button>
+    </div>
+  </div>
+</Panel>
